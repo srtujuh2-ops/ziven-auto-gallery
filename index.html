@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ziven Auto Gallery</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding-bottom: 40px; }
+    header { background: #1e293b; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .logo { font-size: 1.4rem; font-weight: 800; }
+    .logo span { color: #ef4444; }
+    .hero { text-align: center; padding: 36px 6% 20px; }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .hero p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px; }
+    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .btn-filter { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .btn-filter.active { background: #ef4444; border-color: #ef4444; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px 6%; }
+    .card { background: #1e293b; border-radius: 14px; overflow: hidden; border: 1px solid #334155; }
+    .banner { height: 150px; display: flex; align-items: center; justify-content: center; position: relative; font-size: 4rem; transition: 0.3s; }
+    .badge { position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.85); font-size: 0.7rem; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; font-weight: bold; }
+    .info { padding: 18px; }
+    .title { font-size: 1.2rem; font-weight: bold; margin-bottom: 4px; }
+    .price { color: #ef4444; font-weight: bold; font-size: 1.1rem; margin-bottom: 12px; }
+    .specs { display: flex; justify-content: space-between; font-size: 0.8rem; color: #94a3b8; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 8px 0; margin-bottom: 12px; }
+    .colors { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 0.85rem; color: #94a3b8; }
+    .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+    .btn-sim { width: 100%; padding: 10px; background: #ef4444; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; padding: 16px; z-index: 99; }
+    .modal-box { background: #1e293b; padding: 24px; border-radius: 14px; width: 100%; max-width: 400px; border: 1px solid #475569; position: relative; }
+    .close { position: absolute; top: 12px; right: 16px; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }
+    .field { margin: 12px 0; }
+    .field label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 4px; }
+    .field select { width: 100%; padding: 8px; border-radius: 6px; background: #0f172a; color: #fff; border: 1px solid #475569; }
+    .result { background: #0f172a; padding: 12px; border-radius: 8px; text-align: center; margin-top: 14px; border: 1px dashed #ef4444; }
+    footer { text-align: center; color: #64748b; font-size: 0.85rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ZIVEN<span>AUTO</span></div>
+    <div style="font-size: 0.85rem; color: #94a3b8;">Car Showroom</div>
+  </header>
+
+  <section class="hero">
+    <h1>Temukan Mobil Impianmu</h1>
+    <p>Pilih kategori, ganti warna body, dan hitung simulasi cicilan instan.</p>
+    <div class="filters">
+      <button class="btn-filter active" onclick="filterCars('all', this)">Semua</button>
+      <button class="btn-filter" onclick="filterCars('city', this)">City Car</button>
+      <button class="btn-filter" onclick="filterCars('suv', this)">SUV</button>
+      <button class="btn-filter" onclick="filterCars('sport', this)">Sport</button>
+    </div>
+  </section>
+
+  <div class="grid" id="carGrid"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="mTitle">Mobil</h3>
+      <p id="mPrice" style="color:#ef4444; font-weight:bold; margin-bottom:10px;"></p>
+      <div class="field">
+        <label>Uang Muka (DP)</label>
+        <select id="dp" onchange="calc()">
+          <option value="20">20%</option>
+          <option value="30" selected>30%</option>
+          <option value="50">50%</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tenor Cicilan</label>
+        <select id="tenor" onchange="calc()">
+          <option value="1">1 Tahun</option>
+          <option value="3" selected>3 Tahun</option>
+          <option value="5">5 Tahun</option>
+        </select>
+      </div>
+      <div class="result">
+        <span style="font-size:0.8rem; color:#94a3b8;">Estimasi Cicilan:</span>
+        <h3 id="cicilan" style="color:#22c55e; margin-top:4px;">Rp 0</h3>
+      </div>
+    </div>
+  </div>
+
+  <footer>Built by Raden Ziven Rezki Raharjo &bull; SMK PPLG</footer>
+
+  <script>
+    var cars = [
+      { id: 1, name: "Toyota Agya 1.2 G CVT", cat: "city", price: 195000000, eng: "1.2L", tr: "CVT", bg: "#dc2626", cols: ["#dc2626", "#f8fafc", "#1e293b", "#eab308"] },
+      { id: 2, name: "Honda HR-V RS Turbo", cat: "suv", price: 540000000, eng: "1.5L Turbo", tr: "CVT", bg: "#991b1b", cols: ["#991b1b", "#cbd5e1", "#0f172a"] },
+      { id: 3, name: "Toyota GR Supra 3.0", cat: "sport", price: 2230000000, eng: "3.0L Turbo", tr: "8-AT", bg: "#ef4444", cols: ["#ef4444", "#facc15", "#2563eb", "#090d16"] },
+      { id: 4, name: "Hyundai Creta Prime", cat: "suv", price: 420000000, eng: "1.5L", tr: "IVT", bg: "#334155", cols: ["#334155", "#f8fafc", "#b91c1c"] }
+    ];
+    var activePrice = 0;
+
+    function rp(n) {
+      return "Rp " + Math.round(n).toLocaleString("id-ID");
+    }
+
+    function render(filter) {
+      var grid = document.getElementById("carGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < cars.length; i++) {
+        var c = cars[i];
+        if (filter !== "all" && c.cat !== filter) continue;
+        var dots = "";
+        for (var j = 0; j < c.cols.length; j++) {
+          dots += '<div class="dot" style="background:' + c.cols[j] + '" onclick="setCol(' + c.id + ',\'' + c.cols[j] + '\')"></div>';
+        }
+        grid.innerHTML +=
+          '<div class="card">' +
+            '<div class="banner" id="b-' + c.id + '" style="background:linear-gradient(135deg,' + c.bg + ',#0f172a)">' +
+              '<span class="badge">' + c.cat + '</span>🚗' +
+            '</div>' +
+            '<div class="info">' +
+              '<div class="title">' + c.name + '</div>' +
+              '<div class="price">' + rp(c.price) + '</div>' +
+              '<div class="specs"><span>⚙️ ' + c.eng + '</span><span>🕹️ ' + c.tr + '</span><span>⛽ Bensin</span></div>' +
+              '<div class="colors"><span>Warna:</span>' + dots + '</div>' +
+              '<button class="btn-sim" onclick="openModal(\'' + c.name + '\',' + c.price + ')">Simulasi Kredit</button>' +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    function setCol(id, col) {
+      document.getElementById("b-" + id).style.background = "linear-gradient(135deg," + col + ",#0f172a)";
+    }
+
+    function filterCars(cat, btn) {
+      var allBtn = document.querySelectorAll(".btn-filter");
+      for (var i = 0; i < allBtn.length; i++) allBtn[i].classList.remove("active");
+      btn.classList.add("active");
+      render(cat);
+    }
+
+    function openModal(name, price) {
+      activePrice = price;
+      document.getElementById("mTitle").innerText = name;
+      document.getElementById("mPrice").innerText = rp(price);
+      document.getElementById("modal").style.display = "flex";
+      calc();
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function calc() {
+      var dp = Number(document.getElementById("dp").value);
+      var yr = Number(document.getElementById("tenor").value);
+      var loan = activePrice - (activePrice * dp / 100);
+      var total = loan * (1 + 0.05 * yr);
+      document.getElementById("cicilan").innerText = rp(total / (yr * 12)) + " / bln";
+    }
+
+    render("all");
+  </script>
+</body>
+</html>
