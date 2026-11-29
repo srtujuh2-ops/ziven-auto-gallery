@@ -2,7 +2,7 @@
 
 A modern, responsive, and interactive automotive showroom web application built using pure **HTML5**, **CSS3**, and **Vanilla JavaScript** without external frameworks.
 
-🔗 **Live Demo:** [View Live Website](https://srtujuh2-ops.github.io/ziven-auto-gallery/)
+🔗 **Live Demo:** [View Live Website](https://radenziven.github.io/ziven-auto-gallery/)
 
 ## ✨ Key Features
 - **Dynamic Category Filtering:** Filter vehicles seamlessly by category (`All`, `City Car`, `SUV`, and `Sport`) using JavaScript DOM manipulation.
